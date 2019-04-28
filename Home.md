@@ -12,7 +12,7 @@ Dette er et FoU prosjekt for å se på hvordan man kan benytte responsive web de
  - lage et enkelt rammeverk for å annotere klasser (med Java annotasjoner) for faceted search.
  
  ## Kanskje-mål
- - gresesnitt for innlogging og legge inn og oppdatere annonser, bra mulighet til å teste nye webteknologier for vanlige input forms sider.
+ - brukergrensesnitt for innlogging og legge inn og oppdatere annonser, bra mulighet til å teste nye webteknologier for vanlige input forms sider.
  
  ## Ikke-mål
   - starte en egen salgsportal
@@ -24,7 +24,7 @@ Dette er et FoU prosjekt for å se på hvordan man kan benytte responsive web de
  
 Største nyvinningen her er at hele salgsportalen er en single page application. Når man besøker siden så vises alle annonsene som finnes i hele salgsportalen, inntil man begynner å filtrere på vanlig vis. Så om det er en million annonser for alt fra biler til hus til hva som helst, så vises alle sammen på førstesiden (dette er "presse grensene for Ajax-teknologi" biten)
 
-Høres ikke veldig nyttig ut at man vise 1 million annonser samtidig (hvem vil scrolle gjennom en million annonser for å finne det de er på jakt etter?) men fordelen er at man kommer rett inn på sida der en raskt kan filtrere ut det man ønsker. Å vise alle er da mere gimmmick men gjør også at en får et helt konsistent single page grensesnitt.
+Høres ikke veldig nyttig ut at man viser 1 million annonser samtidig (hvem vil scrolle gjennom en million annonser for å finne det de er på jakt etter?) men fordelen er at man kommer rett inn på sida der en raskt kan filtrere ut det man ønsker. Å vise alle er da mere gimmick men gjør også at en får et helt konsistent single page grensesnitt.
 
 En annen nyvinning kan være å anvende kun blob storage (S3 for AWS eller Azure Blob Storage for Azure) for lagring. Dette er den rimeligste varianten av lagring. Koden jeg har i dag er ment å bruke Amazon DynamoDB for låsing mens man oppdaterer en annonse men dette bør være unødvendig, jeg beskriver nedenfor det design hvor slik låsing antakelig kan unngås.
 
