@@ -35,8 +35,8 @@ For at grensesnittetet skal gi mening så må man nesten la filtreringsviewet og
 
 # Status
 
-Har en fullstack implementasjon av hovedsiden inklusive Javascript galleri og facet selection implementasjon som støtter dette, trengs noe mer unit tester og annen testing og dn vanlige mengden bugfikser.
-Har ikke noe implementasjon av visning av selve annonsenevisningen, detter er likevel ganske rett fram HTML så kanskje ikke så utfordrende.
+Har en fullstack implementasjon av hovedsiden inklusive Javascript galleri og facet selection implementasjon som støtter dette, trengs noe mer unit tester og annen testing og den vanlige mengden bugfikser.
+Har ikke noe implementasjon av visning av selve annonsenevisningen, dette er likevel ganske rett fram HTML så kanskje ikke så utfordrende.
 
 
 # Design
