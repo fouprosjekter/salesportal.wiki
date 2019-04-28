@@ -1,9 +1,5 @@
 # Salesportal
 
-## License/Lisens
-
-This is a research project without any particular license, which means that standard copyright applies. It is not open source software as it is written for research purposes and thus one does not for now want to feel the responsibility support the software for other use.
-
 # Oversikt
 
 Dette er et FoU prosjekt for å se på hvordan man kan benytte responsive web design for en salgsportal (ala finn.no eller craigslist.org) og for å gi mere kred som fullstackutvikler slik at en kan slenge rundt seg med uttrykk som "responsive web design" :)
