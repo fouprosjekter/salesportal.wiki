@@ -8,8 +8,8 @@ Dette er et FoU prosjekt for å se på hvordan man kan benytte responsive web de
  - lage en salgsportal med faceted search (valg ut fra kategorier slik som Bolig -> Enebolig / Rekkehus / Leilighet / ...)
  - presse grensene litt for hva en kan gjøre med Ajax-teknologi.
  - oppdatere meg på Elasticsearch
- - oppdatere meg på S3 og andre sky lagrings-tjenester
- - lage et enkelt rammeverk for å annotere klasser (med Java annotasjoner) for faceted search.
+ - oppdatere meg på S3 og andre sky-lagringstjenester
+ - lage et enkelt rammeverk for å annotere entitets-klasser (med Java annotasjoner) for faceted search.
  
  ## Kanskje-mål
  - brukergrensesnitt for innlogging og legge inn og oppdatere annonser, bra mulighet til å teste nye webteknologier for vanlige input forms sider.
@@ -30,7 +30,7 @@ En annen nyvinning kan være å anvende kun blob storage (S3 for AWS eller Azure
 
 ## Ulemper ved single page grensesnitt
 
-For at grensesnittetet skal gi mening så må man nesten la filtreringsviewet og annonsegalleriet scrolle uavhengig, dvs de har egne scrollbars. Dette er forskjellig fra finn.no eller elkjop.no hvor filtreringsviewet scroller sammen med galleriviewet. Sistnevnte er slik sett enklere for en del brukere som ikke er vant med at det er multiple scroll-muligheter på en webside. Desktop-applikasjoner har så klart allerede multiple scrollere men det er ikke alle web-brukere som anvender såpass avanserte desktopapplikasjoner, og i en webkontekst forventer man uansett at den skal være mer som en webside og ikke en desktopapplikasjon.
+For at grensesnittetet skal gi mening så må man nesten la filtreringsviewet og annonsegalleriet scrolle uavhengig, dvs de har egne scrollbars. Dette er forskjellig fra finn.no eller elkjop.no hvor filtreringsviewet scroller sammen med galleriviewet. Sistnevnte er slik sett enklere for en del brukere som ikke er vant med at det er multiple scroll-muligheter på en webside. Desktopapplikasjoner har så klart allerede multiple scrollere men det er ikke alle web-brukere som anvender såpass avanserte desktopapplikasjoner, og i en webkontekst forventer man uansett at den skal være mer som en webside og ikke en desktopapplikasjon.
 
 
 # Status
@@ -66,26 +66,26 @@ I alle søkeresultater vil man motta antall annonser, om en også har en fast br
 
 ### Faceted search
 
-Faceted search skjer ved posting av JSON av alle valgte kriterier og eventuelt fritekst søk. Tilbake får en totalt antall treff, og også antallet treff i hver av søkekategorien, vises i parantes etter kategori slik som Leiligheter (123).
+Faceted search skjer ved posting av JSON av alle valgte kriterier og eventuelt fritekst søk. Tilbake får en totalt antall treff, og også antallet treff i hver av søkekategorien, vises i parantes etter kategori slik som _Leiligheter (123)_.
 
 ### Galleri
 
 Dette er den vanskeligste komponenten siden den må kunne vise mange elementer.
 
 Løsningen er ganske enkel:
-Galleriet består av en div-tag som er satt til beregnet høyde (antall rader ganger annonsehøyde, samt noe spacing). Dette gjør at scrolleren justerer høyde riktig, selv om ikker er noen elementer i vieweet.
+Galleriet består av en div-tag som er satt til beregnet høyde (antall rader ganger annonsehøyde, samt noe spacing). Dette gjør at scrolleren justerer høyde riktig, selv om ikker er noen elementer i viewet.
 I denne diven har en øverst en annen div-tag. Høyden på sistnevnte justeres etterhvert som brukeren scroller nedover slik at en i den faktiske HTMLen kun har denne div-tagen og de annonsebildene som vises for det som er på skjermen akkurat i øyeblikket.
 Etterhvert som brukeren scroller vil en da kalle mot serveren med Ajax for å hente ned informasjon for de annonsene som vises samt muligens preload av annonser som er rett etter disse (slik at videre scrolling allerede har bilder nedlastet).
-Alle resultat bildene som skal vises sendes som en enkelt konkatenert HTTP respons content. Dette i motsetning til å sende en enkelt Ajax HTTP request for hver av annonsene.
+Alle resultat bildene som skal vises på en gang sendes som en enkelt konkatenert HTTP respons content. Dette i motsetning til å sende en enkelt Ajax HTTP request for hver av annonse-bildene.
 
-Så selv om galleriet ser ut for brukeren til å ha veldig mange elementer så er det bare en stor div samt bildene som vises på skjermen der og da som befinner seg i HTMLen. Om brukeren scroller raskt så vises bare rektangler inntill bildene er lastet ned, noe som er raskt når bare behøver laste ned det som vises til enhver tid.
+Så selv om galleriet ser ut for brukeren til å ha veldig mange elementer så er det bare en stor div samt bildene som vises på skjermen der og da som befinner seg i HTMLen. Om brukeren scroller raskt så vises bare rektangler inntil bildene er lastet ned, noe som er raskt når bare behøver laste ned det som vises til enhver tid.
 
-Javascript galleriet har mulighet til å cache nedlastede bilder, slik at når brukeren begynner å filtrere og kanskje bare har noen hundre resultater, så vil alle disse caches i nettleseren for "smooth scrolling".
+Javascript galleriet har mulighet til å cache nedlastede bilder, slik at når brukeren begynner å filtrere og kanskje bare har noen hundre resultater, så vil alle disse caches i nettleseren for at bildene dukker opp uten noen nedlasting.
 
 ## Serverside
 
 ### VM
-På serveren kjører VMer, evt. med loadbalancing foran, helst med loadbalancer som sender requests fra samme maskin til samme server for en gitt session.
+På serveren kjører VMer, evt. med loadbalancing foran, helst med loadbalancer som sender requests fra samme maskin til samme server for en gitt session (mere cache vennlig).
 
 ### S3
 
@@ -95,8 +95,8 @@ På serversiden så kan man anvende en enkel lagringsmetodikk
  - bilde-originalene (de som vises om går inn på en enkelt annonse) er lagret med en fil hver.
  
  Å konkatenere filene over har har en del fordeler
-  - atomisitet i lagring, annonsen er i synk (bortsett fra de store bildene, men en kan falle tilbake på de mellomstore skalerte om de store ikke har blitt lagret i S3 ennå og en bruker går inn og ser på annonsen)
-  - S3 gjør billing for 100KB uansett om fila er mindre, så det lønner seg å lagre filer som er større enn 100K. Miniatyrbildet på 5K ville gitt 95% kostnadstap med dette. Det spørs likevel om besparelsen utgjør noe nevneverdig i forhold til størrelsen på de store bildene (500K til 1MB)
+  - atomisitet i lagring, annonsen er i synk (bortsett fra de store bildene, men en kan falle tilbake på de mellomstore skalerte om de store ikke har blitt lagret i S3 ennå og en bruker går inn og ser på annonsen mens er lastet opp)
+  - S3 gjør billing for 100KB uansett om fila er mindre, så det lønner seg å lagre filer som er større enn 100K. Miniatyrbildet på 5K ville gitt 95% kostnadstap med dette. Det spørs likevel om besparelsen utgjør noe nevneverdig i forhold til størrelsen på de store bildene (500K til 1MB per stykk)
   
 Det har også ulempen at det er kostbart å hente ut miniatyrbildet for annonsen. Dette løser en ved å cache lokalt. Miniatyrbilder tar så lite plass at en kan cache de i EBS (Elastic Block Store - den "lokale harddisken" som er satt opp mot VMen i skyen). 1 million miniatyrbilder for samme antall annonser ville ikke ta mere enn 5-10 GB med lagringsplass med en fil per bilde, slik at det er direkteaksess til hvert bilde.
 
@@ -115,9 +115,8 @@ Ved invokasjon av søk mot serveren vil da VMen
  1. se i en lokal cache for søkekriterier (i minne) for å slippe å kalle mot Elasticsearch hver gang for å få 1 million søkeresultater.
  2. evt. om ikke søkekriterie er i cachen, kalle mot Elasticsearch for å finne hvilke annonser som treffer. Dette gir tilbake tittel på annonsen og en GUID som kan benyttest til å finne annonsa på disk. Begge er lagret i Elasticsearch.
  3. VM lagrer søkeresultat i minnecache, sender søkeresultat tilbake til nettleseren, kun antall resultater.
- 5. nettleser-galleriet vil spørre etter en liste over miniatyrbilder for det som vises på skjermen akkurat nå. Dette gjør den ved å sende indeks for annonser som skal vises (annonse 10000 til 100030) samt søkekriteriene som ga dette.
+ 5. nettleser-galleriet vil spørre etter en liste over miniatyrbilder for det som vises på skjermen akkurat nå. Dette gjør den ved å sende indeks for annonser som skal vises (annonse 10000 til 10030) samt søkekriteriene som ga dette.
  6. VM finner søkeresultat i minne-cache, finne GUIDer for indeksene, se om miniatyrbilder er på EBS-volumet, om noen ikke er der så hente de konkatenerte annonsedataene fra S3, hente ut miniatyrbilde og lagre de i lokal cache på EBS.
  7. VM konkatenerer alle miniatyrbildene og returnerer de i HTTP respons til Javascript galleriet.
  
-I dagens implementasjon sender VMen tilbake alle GUIDene som er søketreffmen dette er ikke skalerbart til 1 million annonser, til og med om komprimert. Ingen ønsker å gå til en nettside og så gjøre en nedlasting på flere MB for å vise førstesida.
-
+I dagens implementasjon sender VMen tilbake alle GUIDene som er søketreff men dette er ikke skalerbart til 1 million annonser, til og med om gzip-komprimert. Ingen ønsker å gå til en nettside og så gjøre en nedlasting på flere MB for å vise førstesida.
