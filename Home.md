@@ -2,7 +2,9 @@
 
 # Oversikt
 
-Dette er et FoU prosjekt for å se på hvordan man kan benytte responsive web design for en salgsportal (ala finn.no eller craigslist.org) og for å gi mere kred som fullstackutvikler slik at en kan slenge rundt seg med uttrykk som "responsive web design" :)
+
+Dette er et FoU prosjekt for å se på hvordan man kan lage en en salgsportal (ala finn.no eller craigslist.org) som en single page app, altså bare en enkelt side uten noe sidenavigering.
+
 
 ## FoU Mål
  - lage en salgsportal med faceted search (valg ut fra kategorier slik som Bolig -> Enebolig / Rekkehus / Leilighet / ...)
