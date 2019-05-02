@@ -78,7 +78,7 @@ I alle søkeresultater vil man motta antall annonser, om en også har en fast br
 
 Faceted search skjer ved posting av JSON av alle valgte kriterier og eventuelt fritekst søk. Tilbake får en totalt antall treff, og også antallet treff i hver av søkekategorien, vises i parantes etter kategori slik som _Leiligheter (123)_.
 
-Selve facetviewet er implementert i plain Javascript uten eksterne avhengigheter, er modellert noenlunde MVC der dynamisk HTML element instansiering [er skilt ut](https://github.com/salesportal/salesportal/blob/master/webpages/src/main/webapp/js/facetviewelements.js) slik at en relativt enkelt kan endre utseende, styling er også skilt ut i CSS.
+Selve facetviewet er implementert i plain Javascript uten eksterne avhengigheter, er modellert noenlunde MVC der dynamisk HTML element instansiering er skilt ut slik at en relativt enkelt kan endre utseende, styling er også skilt ut i CSS.
 
 
 ### Annonsealleri
