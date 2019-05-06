@@ -81,7 +81,7 @@ Faceted search skjer ved posting av JSON av alle valgte kriterier og eventuelt f
 Selve facetviewet er implementert i plain Javascript uten eksterne avhengigheter, er modellert noenlunde MVC der dynamisk HTML element instansiering er skilt ut slik at en relativt enkelt kan endre utseende, styling er også skilt ut i CSS.
 
 
-### Annonsealleri
+### Annonsegalleri
 
 Dette er den vanskeligste komponenten siden den må kunne vise mange elementer.
 
